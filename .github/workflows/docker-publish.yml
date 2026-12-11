@@ -43,7 +43,7 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            docker pull ${{ secrets.DOCKER_USERNAME }}/hello-world-devops:latest
+            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/hello-world-devops:latest
             docker stop hello-world-app || true
             docker rm hello-world-app || true
             docker run -d --name hello-world-app --restart unless-stopped -p 80:80 ${{ secrets.DOCKER_USERNAME }}/hello-world-devops:latest
